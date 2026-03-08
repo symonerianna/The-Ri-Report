@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>The Ri Report — Beauty · Hair · Travel · Career</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Playfair+Display:ital,wght@0,400;0,600;0,900;1,400;1,600&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg:   #F9E4E5;
+    --ink:  #040d10;
+    --rose: #c97b84;
+    --font-display: 'Playfair Display', serif;
+    --font-body: 'Cormorant Garamond', serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  body {
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    cursor: crosshair;
+  }
+
+  /* ── TYPOGRAPHY SYSTEM ── */
+  .type-display {
+    font-family: var(--font-display);
+    line-height: 0.88;
+    letter-spacing: -0.04em;
+    font-weight: 400;
+  }
+  .type-micro {
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    letter-spacing: 0.28em;
+    font-size: 0.68rem;
+    font-weight: 600;
+  }
+  .type-body {
+    font-family: var(--font-body);
+    font-size: 1.15rem;
+    line-height: 1.75;
+    font-weight: 300;
+  }
+
+  /* ── DECORATIVE MAP LINES ── */
+  .map-line { position: absolute; background: rgba(4,13,16,0.06); z-index: 0; }
+
+  /* ── IMAGE TREATMENT ── */
+  .img-editorial {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    filter: grayscale(35%) contrast(108%);
+    transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .article-card:hover .img-editorial {
+    filter: grayscale(0%) contrast(100%);
+    transform: scale(1.04);
+  }
+  .article-card { cursor: crosshair; }
+
+  /* ── BORDERS ── */
+  .border-grid { border-color: rgba(4,13,16,0.12); }
+
+  /* ── ANIMATIONS ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(32px);
+    animation: slideUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+  @keyframes slideUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .fade-in {
+    opacity: 0;
+    animation: fadeIn 0.9s ease forwards;
+  }
+  @keyframes fadeIn { to { opacity: 1; } }
+
+  /* ── MARQUEE ── */
+  .marquee-track {
+    display: flex;
+    animation: marquee 28s linear infinite;
+    white-space: nowrap;
+  }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* ── ISSUE TAG ── */
+  .issue-badge {
+    background: var(--ink);
+    color: var(--bg);
+    padding: 3px 10px;
+    font-family: var(--font-display);
+    font-size: 0.62rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+
+  /* ── CATEGORY PILL ── */
+  .cat-pill {
+    display: inline-block;
+    border: 1px solid rgba(4,13,16,0.25);
+    padding: 3px 12px;
+    font-family: var(--font-display);
+    font-size: 0.62rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    font-weight: 600;
+    transition: all 0.2s;
+  }
+  .cat-pill:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
+  /* ── HOVER UNDERLINE ── */
+  .hover-line {
+    position: relative;
+    display: inline-block;
+  }
+  .hover-line::after {
+    content: '';
+    position: absolute;
+    left: 0; bottom: -2px;
+    width: 0; height: 1px;
+    background: var(--ink);
+    transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .hover-line:hover::after { width: 100%; }
+
+  /* ── NEWSLETTER BOX ── */
+  .input-field {
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid rgba(4,13,16,0.35);
+    outline: none;
+    font-family: var(--font-body);
+    font-size: 1.1rem;
+    color: var(--ink);
+    padding: 8px 0;
+    width: 100%;
+    transition: border-color 0.3s;
+  }
+  .input-field::placeholder { color: rgba(4,13,16,0.4); font-style: italic; }
+  .input-field:focus { border-color: var(--ink); }
+
+  /* ══ NAV SYSTEM ══ */
+  .nav-wrapper {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+    background: rgba(249,228,229,0.98);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+  }
+
+  /* ── Top utility bar: brand + socials ── */
+  .nav-top {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 11px 44px;
+    border-bottom: 1px solid rgba(4,13,16,0.09);
+  }
+  .nav-brand {
+    font-family: var(--font-display);
+    font-size: 1.2rem; font-weight: 400; font-style: italic;
+    letter-spacing: -0.02em; color: var(--ink); text-decoration: none;
+  }
+  .nav-socials {
+    display: flex; align-items: center; gap: 20px;
+  }
+  .nav-issue {
+    font-family: var(--font-display);
+    font-size: 0.6rem; letter-spacing: 0.3em; text-transform: uppercase;
+    font-weight: 600; opacity: 0.35; color: var(--ink);
+    padding-left: 18px;
+    border-left: 1px solid rgba(4,13,16,0.15);
+  }
+  .social-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: var(--font-display);
+    font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 600;
+    color: var(--ink); text-decoration: none;
+    opacity: 0.5; transition: opacity 0.2s;
+  }
+  .social-link:hover { opacity: 1; }
+  .social-icon-svg { width: 14px; height: 14px; flex-shrink: 0; }
+
+  /* ── Tab bar ── */
+  .nav-tabs {
+    display: flex; align-items: stretch;
+    padding: 0 44px;
+    border-bottom: 1px solid rgba(4,13,16,0.09);
+  }
+  .nav-tab {
+    position: relative;
+    display: flex; align-items: center; gap: 6px;
+    padding: 12px 18px;
+    font-family: var(--font-display);
+    font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase; font-weight: 600;
+    color: var(--ink); text-decoration: none;
+    border-bottom: 2px solid transparent;
+    transition: border-color 0.2s, color 0.2s;
+    white-space: nowrap; cursor: crosshair;
+    user-select: none;
+  }
+  .nav-tab:hover  { border-bottom-color: rgba(4,13,16,0.35); }
+  .nav-tab.active { border-bottom-color: var(--rose); color: var(--rose); }
+  .nav-tab .chev  {
+    font-size: 0.45rem; opacity: 0.4; margin-top: 1px;
+    display: inline-block;
+    transition: transform 0.24s cubic-bezier(0.16,1,0.3,1);
+  }
+  .nav-tab:hover .chev { transform: rotate(180deg); opacity: 0.7; }
+  .nav-spacer { flex: 1; }
+  .nav-cta {
+    border-left: 1px solid rgba(4,13,16,0.1);
+    padding-left: 22px; opacity: 0.6;
+  }
+  .nav-cta:hover { opacity: 1; border-bottom-color: var(--rose); }
+
+  /* ── Dropdown panel ── */
+  .nav-dropdown {
+    position: absolute;
+    top: calc(100% + 1px); left: 0;
+    min-width: 220px;
+    background: #fdf2f3;
+    border: 1px solid rgba(4,13,16,0.1);
+    border-top: 2px solid var(--rose);
+    box-shadow: 0 12px 40px rgba(4,13,16,0.1);
+    padding: 6px 0 10px;
+    opacity: 0; pointer-events: none;
+    transform: translateY(6px);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    z-index: 400;
+  }
+  .nav-tab:hover .nav-dropdown,
+  .nav-tab:focus-within .nav-dropdown {
+    opacity: 1; pointer-events: all; transform: translateY(0);
+  }
+  .dd-head {
+    padding: 10px 18px 5px;
+    font-family: var(--font-display);
+    font-size: 0.52rem; letter-spacing: 0.38em; text-transform: uppercase;
+    font-weight: 700; opacity: 0.3; color: var(--ink);
+  }
+  .dd-item {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 9px 18px;
+    font-family: var(--font-display);
+    font-size: 0.64rem; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 600;
+    color: var(--ink); text-decoration: none;
+    transition: background 0.14s, padding-left 0.18s;
+  }
+  .dd-item:hover { background: rgba(4,13,16,0.05); padding-left: 24px; }
+  .dd-item .arr  { opacity: 0.28; font-size: 0.68rem; }
+  .dd-rule       { height: 1px; background: rgba(4,13,16,0.07); margin: 5px 18px; }
+  .dd-all {
+    padding: 8px 18px 0;
+    font-family: var(--font-display);
+    font-size: 0.55rem; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 600;
+    color: var(--rose); text-decoration: none; display: block;
+    transition: opacity 0.15s;
+  }
+  .dd-all:hover { opacity: 0.65; }
+
+  /* ── Mobile ── */
+  .mob-btn { display: none; cursor: crosshair; background: none; border: none; }
+  .mob-menu {
+    display: none; flex-direction: column;
+    padding: 10px 24px 18px; gap: 0;
+    border-top: 1px solid rgba(4,13,16,0.08);
+    max-height: 70vh; overflow-y: auto;
+  }
+  .mob-menu.open { display: flex; }
+  .mob-section {
+    font-family: var(--font-display); font-size: 0.52rem; letter-spacing: 0.38em;
+    text-transform: uppercase; font-weight: 700; opacity: 0.3;
+    padding: 14px 0 4px; color: var(--ink);
+  }
+  .mob-link {
+    font-family: var(--font-display); font-size: 0.65rem; letter-spacing: 0.22em;
+    text-transform: uppercase; font-weight: 600; color: var(--ink); text-decoration: none;
+    padding: 9px 0 9px 12px; border-bottom: 1px solid rgba(4,13,16,0.06); opacity: 0.7;
+  }
+  .mob-link:hover { opacity: 1; }
+  .mob-link-main {
+    padding-left: 0; font-size: 0.68rem; letter-spacing: 0.26em; opacity: 0.85;
+  }
+  .mob-socials {
+    display: flex; gap: 18px; flex-wrap: wrap; padding: 16px 0 4px;
+    border-top: 1px solid rgba(4,13,16,0.08); margin-top: 10px;
+  }
+
+  @media (max-width: 800px) {
+    .nav-tabs       { display: none; }
+    .nav-socials    { display: none; }
+    .mob-btn        { display: block; }
+    .nav-top        { padding: 11px 20px; }
+  }
+
+  /* ── SECTION DIVIDER ── */
+  .section-rule {
+    width: 100%; height: 1px;
+    background: rgba(4,13,16,0.12);
+  }
+
+  /* ── SCORE TAG ── */
+  .score-tag {
+    position: absolute;
+    bottom: 1.5rem; right: 1.5rem;
+    background: var(--bg);
+    padding: 4px 10px;
+    mix-blend-mode: screen;
+  }
+
+  /* ── VERTICAL TEXT ── */
+  .vert-text {
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    transform: rotate(180deg);
+  }
+
+  /* ── SCROLL FADE (JS-driven) ── */
+  .scroll-reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .scroll-reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── FEATURED OVERLAY ── */
+  .feat-overlay {
+    background: linear-gradient(to top, rgba(4,13,16,0.72) 0%, transparent 55%);
+    transition: opacity 0.5s ease;
+  }
+  .article-card:hover .feat-overlay { opacity: 0.85; }
+</style>
+</head>
+<body class="flex flex-col min-h-screen">
+
+<!-- ══════════════════════════════════════
+     NAV — TWO-TIER: BRAND BAR + TAB MENU
+══════════════════════════════════════ -->
+<div class="nav-wrapper" id="siteNav">
+
+  <!-- ── TOP BAR: Brand name left · Socials centre-right · Issue right ── -->
+  <div class="nav-top">
+
+    <a href="/" class="nav-brand">The Ri Report</a>
+
+    <!-- Social links with SVG icons -->
+    <div class="nav-socials">
+
+      <!-- TikTok -->
+      <a href="https://www.tiktok.com/@symone.rianna" target="_blank" rel="noopener noreferrer" class="social-link" title="TikTok @symone.rianna">
+        <svg class="social-icon-svg" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.76a4.85 4.85 0 0 1-1.01-.07z"/>
+        </svg>
+        <span>TikTok</span>
+      </a>
+
+      <!-- Instagram -->
+      <a href="https://www.instagram.com/symone.rianna" target="_blank" rel="noopener noreferrer" class="social-link" title="Instagram @symone.rianna">
+        <svg class="social-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+          <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+        </svg>
+        <span>Instagram</span>
+      </a>
+
+      <!-- YouTube -->
+      <a href="https://www.youtube.com/@symone.rianna" target="_blank" rel="noopener noreferrer" class="social-link" title="YouTube @symone.rianna">
+        <svg class="social-icon-svg" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+        </svg>
+        <span>YouTube</span>
+      </a>
+
+      <span class="nav-issue">Issue No. 7</span>
+    </div>
+
+    <!-- Mobile menu button -->
+    <button class="mob-btn type-micro" id="mobToggle" aria-label="Toggle menu" aria-expanded="false">
+      <svg width="18" height="12" viewBox="0 0 18 12" fill="none">
+        <line x1="0" y1="1" x2="18" y2="1" stroke="currentColor" stroke-width="1.5"/>
+        <line x1="0" y1="6" x2="18" y2="6" stroke="currentColor" stroke-width="1.5"/>
+        <line x1="0" y1="11" x2="18" y2="11" stroke="currentColor" stroke-width="1.5"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- ── TAB BAR: Main category navigation ── -->
+  <div class="nav-tabs" role="navigation" aria-label="Main navigation">
+
+    <!-- BEAUTY ▾ -->
+    <div class="nav-tab active" role="button" tabindex="0" aria-haspopup="true">
+      Beauty <span class="chev">▾</span>
+      <div class="nav-dropdown" role="menu">
+        <div class="dd-head">Beauty</div>
+        <a href="#hair"   class="dd-item" role="menuitem">Hair       <span class="arr">→</span></a>
+        <a href="#beauty" class="dd-item" role="menuitem">Fragrance  <span class="arr">→</span></a>
+        <a href="#beauty" class="dd-item" role="menuitem">Makeup     <span class="arr">→</span></a>
+        <a href="#beauty" class="dd-item" role="menuitem">Skin       <span class="arr">→</span></a>
+        <div class="dd-rule"></div>
+        <a href="#beauty" class="dd-all">View All Beauty →</a>
+      </div>
+    </div>
+
+    <!-- TRAVEL ▾ -->
+    <div class="nav-tab" role="button" tabindex="0" aria-haspopup="true">
+      Travel <span class="chev">▾</span>
+      <div class="nav-dropdown" role="menu">
+        <div class="dd-head">Travel</div>
+        <a href="#travel" class="dd-item" role="menuitem">Itineraries             <span class="arr">→</span></a>
+        <a href="#travel" class="dd-item" role="menuitem">Travel Must-Haves       <span class="arr">→</span></a>
+        <a href="#travel" class="dd-item" role="menuitem">Caribbean Carnival      <span class="arr">→</span></a>
+        <a href="#travel" class="dd-item" role="menuitem">Hotel Reviews           <span class="arr">→</span></a>
+        <div class="dd-rule"></div>
+        <a href="#travel" class="dd-all">View All Travel →</a>
+      </div>
+    </div>
+
+    <!-- ENGINEERING ▾ -->
+    <div class="nav-tab" role="button" tabindex="0" aria-haspopup="true">
+      Engineering <span class="chev">▾</span>
+      <div class="nav-dropdown" role="menu">
+        <div class="dd-head">Engineering</div>
+        <a href="#career" class="dd-item" role="menuitem">Career Advice           <span class="arr">→</span></a>
+        <a href="#career" class="dd-item" role="menuitem">Day in the Life         <span class="arr">→</span></a>
+        <a href="#career" class="dd-item" role="menuitem">Study Tips              <span class="arr">→</span></a>
+        <a href="#career" class="dd-item" role="menuitem">Creator Income          <span class="arr">→</span></a>
+        <div class="dd-rule"></div>
+        <a href="#career" class="dd-all">View All Engineering →</a>
+      </div>
+    </div>
+
+    <!-- LIFESTYLE (plain) -->
+    <a href="#lifestyle" class="nav-tab">Lifestyle</a>
+
+    <!-- ABOUT (plain) -->
+    <a href="#about" class="nav-tab">About Ri</a>
+
+    <div class="nav-spacer"></div>
+
+    <!-- WORK WITH ME (right-aligned CTA) -->
+    <a href="mailto:hello@symone.rianna.com" class="nav-tab nav-cta">Work With Me</a>
+
+  </div>
+
+  <!-- ── MOBILE MENU (hidden by default) ── -->
+  <div class="mob-menu" id="mobMenu" role="navigation" aria-label="Mobile navigation">
+
+    <span class="mob-section">Beauty</span>
+    <a href="#hair"   class="mob-link">→ Hair</a>
+    <a href="#beauty" class="mob-link">→ Fragrance</a>
+    <a href="#beauty" class="mob-link">→ Makeup</a>
+    <a href="#beauty" class="mob-link">→ Skin</a>
+
+    <span class="mob-section">Travel</span>
+    <a href="#travel" class="mob-link">→ Itineraries</a>
+    <a href="#travel" class="mob-link">→ Travel Must-Haves</a>
+    <a href="#travel" class="mob-link">→ Caribbean Carnival</a>
+    <a href="#travel" class="mob-link">→ Hotel Reviews</a>
+
+    <span class="mob-section">Engineering</span>
+    <a href="#career" class="mob-link">→ Career Advice</a>
+    <a href="#career" class="mob-link">→ Day in the Life</a>
+    <a href="#career" class="mob-link">→ Study Tips</a>
+
+    <a href="#lifestyle" class="mob-link mob-link-main">Lifestyle</a>
+    <a href="#about"     class="mob-link mob-link-main">About Ri</a>
+    <a href="mailto:hello@symone.rianna.com" class="mob-link mob-link-main" style="color:var(--rose)">Work With Me</a>
+
+    <div class="mob-socials">
+      <a href="https://www.tiktok.com/@symone.rianna"   target="_blank" rel="noopener" class="social-link">
+        <svg class="social-icon-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.76a4.85 4.85 0 0 1-1.01-.07z"/></svg>
+        TikTok
+      </a>
+      <a href="https://www.instagram.com/symone.rianna" target="_blank" rel="noopener" class="social-link">
+        <svg class="social-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        Instagram
+      </a>
+      <a href="https://www.youtube.com/@symone.rianna"  target="_blank" rel="noopener" class="social-link">
+        <svg class="social-icon-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+        YouTube
+      </a>
+    </div>
+
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════════════
+     HERO — COVER STORY
+══════════════════════════════════════ -->
+<header class="pt-48 pb-16 px-8 relative overflow-hidden min-h-[92vh] flex flex-col justify-end">
+  <!-- map grid lines -->
+  <div class="map-line w-px h-full left-1/4 top-0"></div>
+  <div class="map-line w-px h-full left-1/2 top-0"></div>
+  <div class="map-line w-px h-full left-3/4 top-0"></div>
+  <div class="map-line h-px w-full top-1/2 left-0"></div>
+  <div class="map-line h-px w-full top-1/4 left-0"></div>
+
+  <!-- Issue label top-left -->
+  <div class="absolute top-28 left-8 z-10 reveal" style="animation-delay:0.05s">
+    <span class="issue-badge">Issue 07 — Mar 2025</span>
+  </div>
+
+  <!-- Giant background text -->
+  <div class="absolute inset-0 flex items-center justify-center pointer-events-none select-none z-0">
+    <span class="type-display text-[22vw] uppercase text-[var(--ink)] opacity-[0.03] whitespace-nowrap">
+      The Report
+    </span>
+  </div>
+
+  <div class="max-w-7xl mx-auto w-full relative z-10">
+    <!-- Hero grid: text left, image right -->
+    <div class="grid grid-cols-12 gap-8 items-end">
+      <!-- Left: masthead -->
+      <div class="col-span-12 md:col-span-6">
+        <span class="type-micro block mb-6 reveal" style="animation-delay:0.1s">Cover Story — Beauty</span>
+        <h1 class="text-[8vw] md:text-[6vw] type-display uppercase mb-8 reveal" style="animation-delay:0.2s">
+          The<br/><span class="italic">Chemistry</span><br/>of Curl
+        </h1>
+        <p class="type-body max-w-md mb-10 reveal" style="animation-delay:0.3s">
+          What your chemical engineer–turned–creator discovered when she applied reaction kinetics to her natural hair regimen. A breakdown that changed everything.
+        </p>
+        <div class="flex items-center gap-8 reveal" style="animation-delay:0.4s">
+          <a href="#" class="type-micro border-b border-[var(--ink)] pb-1 hover-line">Read the Cover Story</a>
+          <span class="type-micro opacity-35">8 min read</span>
+        </div>
+      </div>
+
+      <!-- Right: hero image -->
+      <div class="col-span-12 md:col-span-6 article-card relative overflow-hidden reveal" style="animation-delay:0.25s">
+        <div class="aspect-[4/5] overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?q=80&w=1200&auto=format&fit=crop"
+               alt="Natural hair editorial" class="img-editorial"/>
+        </div>
+        <div class="feat-overlay absolute inset-0"></div>
+        <div class="score-tag">
+          <span class="type-micro">Dept: Natural Hair</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ══════════════════════════════════════
+     MARQUEE TICKER
+══════════════════════════════════════ -->
+<div class="border-t border-b border-grid py-3 overflow-hidden" style="border-color:rgba(4,13,16,0.12)">
+  <div class="marquee-track">
+    <span class="type-micro mr-16 opacity-50">The Ri Report</span>
+    <span class="type-micro mr-16">✦ Beauty Reviews</span>
+    <span class="type-micro mr-16 opacity-50">Natural Hair Decoded</span>
+    <span class="type-micro mr-16">✦ Caribbean Carnival Guides</span>
+    <span class="type-micro mr-16 opacity-50">Career in STEM + Content</span>
+    <span class="type-micro mr-16">✦ Travel Itineraries</span>
+    <span class="type-micro mr-16 opacity-50">Ingredient Science</span>
+    <span class="type-micro mr-16">✦ Hotel Reviews</span>
+    <span class="type-micro mr-16 opacity-50">Day in the Life</span>
+    <span class="type-micro mr-16">✦ Dilly Dally Chronicles</span>
+    <span class="type-micro mr-16 opacity-50">The Ri Report</span>
+    <span class="type-micro mr-16">✦ Beauty Reviews</span>
+    <span class="type-micro mr-16 opacity-50">Natural Hair Decoded</span>
+    <span class="type-micro mr-16">✦ Caribbean Carnival Guides</span>
+    <span class="type-micro mr-16 opacity-50">Career in STEM + Content</span>
+    <span class="type-micro mr-16">✦ Travel Itineraries</span>
+    <span class="type-micro mr-16 opacity-50">Ingredient Science</span>
+    <span class="type-micro mr-16">✦ Hotel Reviews</span>
+    <span class="type-micro mr-16 opacity-50">Day in the Life</span>
+    <span class="type-micro mr-16">✦ Dilly Dally Chronicles</span>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     SECTION 01 — BEAUTY REVIEWS
+══════════════════════════════════════ -->
+<section id="beauty" class="px-8 py-20 relative">
+  <div class="map-line w-px h-full left-1/3 top-0 opacity-50"></div>
+
+  <div class="max-w-7xl mx-auto">
+    <!-- Section header -->
+    <div class="flex items-end justify-between mb-12 border-b border-grid pb-6" style="border-color:rgba(4,13,16,0.12)">
+      <div>
+        <span class="type-micro block mb-2 opacity-50">Section 01</span>
+        <h2 class="text-5xl md:text-6xl type-display scroll-reveal">Beauty <span class="italic">Reviews</span></h2>
+      </div>
+      <a href="#" class="type-micro hover-line hidden md:block">All Reviews →</a>
+    </div>
+
+    <!-- 12-col editorial grid -->
+    <div class="grid grid-cols-12 gap-6">
+
+      <!-- Lead beauty article: large -->
+      <div class="col-span-12 md:col-span-7 article-card relative overflow-hidden border border-grid scroll-reveal">
+        <div class="aspect-[16/10] overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?q=80&w=1400&auto=format&fit=crop"
+               alt="Makeup flat lay" class="img-editorial"/>
+        </div>
+        <div class="feat-overlay absolute inset-0"></div>
+        <div class="absolute top-6 left-6">
+          <span class="issue-badge">Long-read</span>
+        </div>
+        <div class="absolute bottom-6 left-6 text-white">
+          <p class="type-micro mb-2 opacity-70">Ingredient Science</p>
+          <h3 class="text-4xl type-display mb-2">What's Actually In<br/><span class="italic">Your Foundation</span></h3>
+          <p class="type-micro opacity-50">6 min read</p>
+        </div>
+        <div class="score-tag"><span class="type-micro">Ri_Rating: 9.1/10</span></div>
+      </div>
+
+      <!-- Side stack: 2 smaller beauties -->
+      <div class="col-span-12 md:col-span-5 flex flex-col gap-6">
+
+        <div class="article-card relative overflow-hidden border border-grid scroll-reveal" style="transition-delay:0.1s">
+          <div class="aspect-[4/3] overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?q=80&w=900&auto=format&fit=crop"
+                 alt="Skincare products" class="img-editorial"/>
+          </div>
+          <div class="p-5">
+            <span class="cat-pill mb-3 inline-block">Skincare</span>
+            <h3 class="text-2xl type-display mt-2 hover-line cursor-crosshair">The Lab-Approved Skincare Routine</h3>
+            <p class="type-body text-sm mt-2 opacity-60">A chemical engineer tests 12 serums so you don't have to.</p>
+          </div>
+        </div>
+
+        <div class="article-card relative overflow-hidden border border-grid scroll-reveal" style="transition-delay:0.18s">
+          <div class="grid grid-cols-5">
+            <div class="col-span-2 overflow-hidden aspect-square">
+              <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?q=80&w=600&auto=format&fit=crop"
+                   alt="Makeup brushes" class="img-editorial h-full"/>
+            </div>
+            <div class="col-span-3 p-5 flex flex-col justify-center">
+              <span class="cat-pill mb-2 inline-block">Makeup</span>
+              <h3 class="text-xl type-display mt-1 hover-line">GRWM: Engineering Edition</h3>
+              <p class="type-micro mt-2 opacity-40">Lab-safe looks for every meeting</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Bottom row: 3 equal cards -->
+      <div class="col-span-12 md:col-span-4 article-card relative overflow-hidden border border-grid scroll-reveal" style="transition-delay:0.08s">
+        <div class="aspect-[4/3] overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1571781926291-c477ebfd024b?q=80&w=800&auto=format&fit=crop"
+               alt="Perfume" class="img-editorial"/>
+        </div>
+        <div class="p-5">
+          <span class="cat-pill mb-3 inline-block">Fragrance</span>
+          <h3 class="text-2xl type-display mt-1 hover-line">The Molecular Chemistry of Scent</h3>
+        </div>
+      </div>
+
+      <div class="col-span-12 md:col-span-4 article-card relative overflow-hidden border border-grid scroll-reveal" style="transition-delay:0.16s">
+        <div class="aspect-[4/3] overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1556228578-0d85b1a4d571?q=80&w=800&auto=format&fit=crop"
+               alt="Lip products" class="img-editorial"/>
+        </div>
+        <div class="p-5">
+          <span class="cat-pill mb-3 inline-block">Lips</span>
+          <h3 class="text-2xl type-display mt-1 hover-line">10 Pigments Worth the Investment</h3>
+        </div>
+      </div>
+
+      <div class="col-span-12 md:col-span-4 article-card relative overflow-hidden border border-grid scroll-reveal" style="transition-delay:0.24s">
+        <div class="aspect-[4/3] overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?q=80&w=800&auto=format&fit=crop"
+               alt="Nail art" class="img-editorial"/>
+        </div>
+        <div class="p-5">
+          <span class="cat-pill mb-3 inline-block">Nails</span>
+          <h3 class="text-2xl type-display mt-1 hover-line">Gel vs. Acrylic: The Polymer Truth</h3>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     SECTION 02 — NATURAL HAIR
+══════════════════════════════════════ -->
+<section id="hair" class="px-8 py-20 relative" style="background:rgba(4,13,16,0.03)">
+  <div class="max-w-7xl mx-auto">
+
+    <div class="flex items-end justify-between mb-12 border-b border-grid pb-6" style="border-color:rgba(4,13,16,0.12)">
+      <div>
+        <span class="type-micro block mb-2 opacity-50">Section 02</span>
+        <h2 class="text-5xl md:text-6xl type-display scroll-reveal">Natural <span class="italic">Hair</span></h2>
+      </div>
+      <a href="#" class="type-micro hover-line hidden md:block">All Hair Content →</a>
+    </div>
+
+    <!-- Full-width hero hair + side column -->
+    <div class="grid grid-cols-12 gap-6">
+
+      <!-- Tall feature -->
+      <div class="col-span-12 md:col-span-5 article-card relative overflow-hidden border border-grid scroll-reveal">
+        <div class="aspect-[3/4] overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1580618672591-eb180b1a973f?q=80&w=900&auto=format&fit=crop"
+               alt="Natural afro hair" class="img-editorial"/>
+        </div>
+        <div class="feat-overlay absolute inset-0"></div>
+        <div class="absolute top-6 left-6"><span class="issue-badge">Science + Style</span></div>
+        <div class="absolute bottom-6 left-6 text-white">
+          <p class="type-micro mb-2 opacity-70">Curl Science</p>
+          <h3 class="text-3xl type-display">The Porosity<br/><span class="italic">Protocol</span></h3>
+        </div>
+        <div class="score-tag"><span class="type-micro">Ri_Score: 9.8/10</span></div>
+      </div>
+
+      <!-- Right: list + card -->
+      <div class="col-span-12 md:col-span-7 flex flex-col gap-6">
+
+        <!-- Wide card -->
+        <div class="article-card relative overflow-hidden border border-grid scroll-reveal" style="transition-delay:0.1s">
+          <div class="grid grid-cols-2">
+            <div class="overflow-hidden aspect-video">
+              <img src="https://images.unsplash.com/photo-1605980776566-0486c3ac7617?q=80&w=900&auto=format&fit=crop"
+                   alt="Hair products" class="img-editorial h-full"/>
+            </div>
+            <div class="p-8 flex flex-col justify-center">
+              <span class="cat-pill mb-4 inline-block">Product Review</span>
+              <h3 class="text-3xl type-display hover-line">Ingredient Check:<br/><span class="italic">Shampoo Edition</span></h3>
+              <p class="type-body text-sm mt-3 opacity-60">A ChE reads every label so you don't have to. 14 products. One winner.</p>
+              <a href="#" class="type-micro mt-5 border-b border-[var(--ink)] pb-0.5 inline-block w-fit hover-line">Read Now →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Two smaller cards -->
+        <div class="grid grid-cols-2 gap-6">
+          <div class="article-card relative overflow-hidden border border-grid scroll-reveal" style="transition-delay:0.15s">
+            <div class="aspect-square overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?q=80&w=700&auto=format&fit=crop"
+                   alt="Braids" class="img-editorial"/>
+            </div>
+            <div class="p-5">
+              <span class="cat-pill mb-2 inline-block">Protective Styles</span>
+              <h3 class="text-xl type-display mt-2 hover-line">Box Braids & Breakage: The Science</h3>
+            </div>
+          </div>
+          <div class="article-card relative overflow-hidden border border-grid scroll-reveal" style="transition-delay:0.22s">
+            <div class="aspect-square overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1527799820374-dcf8d9d4a388?q=80&w=700&auto=format&fit=crop"
+                   alt="DIY hair mask" class="img-editorial"/>
+            </div>
+            <div class="p-5">
+              <span class="cat-pill mb-2 inline-block">DIY</span>
+              <h3 class="text-xl type-display mt-2 hover-line">The 3-Ingredient Deep Conditioner Formula</h3>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tip strip -->
+        <div class="border border-grid p-6 flex gap-6 items-center scroll-reveal" style="transition-delay:0.28s;border-color:rgba(4,13,16,0.12)">
+          <div class="vert-text type-micro opacity-40 hidden md:block">Ri's Tip</div>
+          <div>
+            <p class="type-micro mb-2">From the Lab</p>
+            <p class="type-body italic opacity-70">"Your curl pattern isn't a personality — it's a protein structure. Treat it like one."</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     SECTION 03 — TRAVEL (inherits original city-card aesthetic)
+══════════════════════════════════════ -->
+<section id="travel" class="px-8 py-20 relative">
+  <div class="map-line w-px h-full left-1/4 top-0"></div>
+  <div class="map-line w-px h-full left-3/4 top-0"></div>
+
+  <div class="max-w-7xl mx-auto">
+
+    <div class="flex items-end justify-between mb-12 border-b border-grid pb-6" style="border-color:rgba(4,13,16,0.12)">
+      <div>
+        <span class="type-micro block mb-2 opacity-50">Section 03</span>
+        <h2 class="text-5xl md:text-6xl type-display scroll-reveal">Travel <span class="italic">Dispatches</span></h2>
+      </div>
+      <a href="#" class="type-micro hover-line hidden md:block">All Destinations →</a>
+    </div>
+
+    <div class="grid grid-cols-12 gap-6">
+
+      <!-- Lead: wide city card -->
+      <div class="col-span-12 md:col-span-8 article-card relative group overflow-hidden border border-grid scroll-reveal">
+        <div class="aspect-[16/9] overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1596443686812-2f45229eebc3?q=80&w=1400&auto=format&fit=crop"
+               alt="Trinidad carnival" class="img-editorial"/>
+        </div>
+        <div class="absolute inset-0 bg-gradient-to-t from-[var(--ink)]/65 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+        <div class="absolute top-6 left-6">
+          <span class="type-micro text-white/70">10.6918° N, 61.2225° W</span>
+        </div>
+        <div class="absolute bottom-6 left-6 text-white">
+          <h3 class="text-5xl type-display mb-1">Trinidad <span class="italic">Carnival</span></h3>
+          <p class="type-micro opacity-60">The Ultimate Insider Guide</p>
+        </div>
+        <div class="score-tag"><span class="type-micro">Alg_Score: 9.9/10</span></div>
+      </div>
+
+      <!-- Stack: 2 tall cards -->
+      <div class="col-span-12 md:col-span-4 flex flex-col gap-6">
+        <div class="article-card relative group overflow-hidden border border-grid scroll-reveal" style="transition-delay:0.1s">
+          <div class="aspect-square overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1570168007204-dfb528c6958f?q=80&w=800&auto=format&fit=crop"
+                 alt="Barbados beach" class="img-editorial"/>
+          </div>
+          <div class="absolute inset-0 bg-gradient-to-t from-[var(--ink)]/55 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+          <div class="absolute bottom-5 left-5 text-white">
+            <h3 class="text-3xl type-display mb-1">Barbados</h3>
+            <p class="type-micro opacity-60">Crop Over Decoded</p>
+          </div>
+          <div class="score-tag"><span class="type-micro">Alg_Score: 9.4</span></div>
+        </div>
+        <div class="article-card relative group overflow-hidden border border-grid scroll-reveal" style="transition-delay:0.18s">
+          <div class="aspect-square overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=800&auto=format&fit=crop"
+                 alt="Jamaica" class="img-editorial"/>
+          </div>
+          <div class="absolute inset-0 bg-gradient-to-t from-[var(--ink)]/55 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+          <div class="absolute bottom-5 left-5 text-white">
+            <h3 class="text-3xl type-display mb-1">Jamaica</h3>
+            <p class="type-micro opacity-60">Beyond the Resort</p>
+          </div>
+          <div class="score-tag"><span class="type-micro">Alg_Score: 9.1</span></div>
+        </div>
+      </div>
+
+      <!-- Bottom: wide feature -->
+      <div class="col-span-12 article-card relative overflow-hidden border border-grid mt-2 scroll-reveal" style="transition-delay:0.1s">
+        <div class="grid md:grid-cols-2">
+          <div class="aspect-video overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1585208798174-6cedd86e019a?q=80&w=1400&auto=format&fit=crop"
+                 alt="Hotel lobby" class="img-editorial"/>
+          </div>
+          <div class="flex flex-col justify-center p-12" style="background:rgba(4,13,16,0.025)">
+            <span class="type-micro mb-4 opacity-50">18.1096° N, 77.2975° W</span>
+            <h3 class="text-6xl type-display mb-5">The Hotel <br/><span class="italic">Edit</span></h3>
+            <p class="type-body mb-6 max-w-md opacity-70">
+              A curated breakdown of every property Ri has actually stayed in. No fluff — just honest reviews from someone who knows what luxury should feel like.
+            </p>
+            <div class="flex items-center gap-8">
+              <a href="#" class="type-micro border-b border-[var(--ink)] pb-0.5 hover-line">View All Hotels</a>
+              <span class="type-micro opacity-35">24 Properties Reviewed</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     SECTION 04 — CAREER & STEM
+══════════════════════════════════════ -->
+<section id="career" class="px-8 py-20 relative" style="background:var(--ink); color:var(--bg)">
+
+  <div class="max-w-7xl mx-auto">
+
+    <div class="flex items-end justify-between mb-12 border-b pb-6" style="border-color:rgba(249,228,229,0.12)">
+      <div>
+        <span class="type-micro block mb-2 opacity-40" style="color:var(--bg)">Section 04</span>
+        <h2 class="text-5xl md:text-6xl type-display scroll-reveal" style="color:var(--bg)">Career <span class="italic">& STEM</span></h2>
+      </div>
+      <a href="#" class="type-micro hover:opacity-50 transition-opacity hidden md:block" style="color:var(--bg)">All Career Content →</a>
+    </div>
+
+    <div class="grid grid-cols-12 gap-6">
+
+      <!-- Stat column -->
+      <div class="col-span-12 md:col-span-3 flex flex-col justify-between border-r pr-6 scroll-reveal" style="border-color:rgba(249,228,229,0.1)">
+        <div>
+          <span class="type-micro block mb-2 opacity-40" style="color:var(--bg)">By The Numbers</span>
+          <div class="mt-8 space-y-8">
+            <div>
+              <div class="text-7xl type-display" style="color:var(--bg)">6K+</div>
+              <p class="type-micro mt-1 opacity-40" style="color:var(--bg)">TikTok Followers</p>
+            </div>
+            <div>
+              <div class="text-7xl type-display" style="color:var(--bg)">2K+</div>
+              <p class="type-micro mt-1 opacity-40" style="color:var(--bg)">Instagram Community</p>
+            </div>
+            <div>
+              <div class="text-7xl type-display italic" style="color:var(--rose)">ChE</div>
+              <p class="type-micro mt-1 opacity-40" style="color:var(--bg)">Licensed Chemical Engineer</p>
+            </div>
+          </div>
+        </div>
+        <div class="mt-12">
+          <p class="type-body italic opacity-50" style="color:var(--bg)">"The lab taught me discipline. Content taught me storytelling. I needed both."</p>
+        </div>
+      </div>
+
+      <!-- Feature article -->
+      <div class="col-span-12 md:col-span-5 article-card relative overflow-hidden border scroll-reveal" style="border-color:rgba(249,228,229,0.15);transition-delay:0.1s">
+        <div class="aspect-[4/5] overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=900&auto=format&fit=crop"
+               alt="Professional woman at desk" class="img-editorial"/>
+        </div>
+        <div class="feat-overlay absolute inset-0"></div>
+        <div class="absolute top-6 left-6"><span class="issue-badge">Long-read</span></div>
+        <div class="absolute bottom-6 left-6" style="color:var(--bg)">
+          <p class="type-micro mb-2 opacity-60">ChE + Creator</p>
+          <h3 class="text-3xl type-display">How I Built<br/><span class="italic">Two Careers</span><br/>Simultaneously</h3>
+        </div>
+      </div>
+
+      <!-- Side cards -->
+      <div class="col-span-12 md:col-span-4 flex flex-col gap-5 scroll-reveal" style="transition-delay:0.2s">
+
+        <div class="border p-6 hover:opacity-80 transition-opacity cursor-crosshair" style="border-color:rgba(249,228,229,0.12)">
+          <span class="type-micro block mb-3 opacity-40" style="color:var(--bg)">Salary & Negotiation</span>
+          <h3 class="text-2xl type-display hover-line" style="color:var(--bg)">What a Chemical Engineer Actually Earns (Transparent & Real)</h3>
+        </div>
+
+        <div class="border p-6 hover:opacity-80 transition-opacity cursor-crosshair" style="border-color:rgba(249,228,229,0.12)">
+          <span class="type-micro block mb-3 opacity-40" style="color:var(--bg)">Brand Deals</span>
+          <h3 class="text-2xl type-display hover-line" style="color:var(--bg)">How I Pitched My First Hotel Sponsorship</h3>
+        </div>
+
+        <div class="border p-6 hover:opacity-80 transition-opacity cursor-crosshair" style="border-color:rgba(249,228,229,0.12)">
+          <span class="type-micro block mb-3 opacity-40" style="color:var(--bg)">STEM Advice</span>
+          <h3 class="text-2xl type-display hover-line" style="color:var(--bg)">Is Chemical Engineering Worth It for a Black Woman? My Honest Answer</h3>
+        </div>
+
+        <div class="border p-6 hover:opacity-80 transition-opacity cursor-crosshair" style="border-color:rgba(249,228,229,0.12)">
+          <span class="type-micro block mb-3 opacity-40" style="color:var(--bg)">Content Strategy</span>
+          <h3 class="text-2xl type-display hover-line" style="color:var(--bg)">I Applied the Engineering Design Process to My Content — It Worked</h3>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     SECTION 05 — LIFESTYLE / DILLY DALLY
+══════════════════════════════════════ -->
+<section id="lifestyle" class="px-8 py-20 relative">
+  <div class="max-w-7xl mx-auto">
+
+    <div class="flex items-end justify-between mb-12 border-b border-grid pb-6" style="border-color:rgba(4,13,16,0.12)">
+      <div>
+        <span class="type-micro block mb-2 opacity-50">Section 05</span>
+        <h2 class="text-5xl md:text-6xl type-display scroll-reveal">The Dilly <span class="italic">Dally</span> Chronicles</h2>
+      </div>
+      <a href="#" class="type-micro hover-line hidden md:block">All Lifestyle →</a>
+    </div>
+
+    <div class="grid grid-cols-12 gap-6">
+
+      <!-- Wide lifestyle card -->
+      <div class="col-span-12 md:col-span-8 article-card relative overflow-hidden border border-grid scroll-reveal">
+        <div class="aspect-[16/7] overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?q=80&w=1400&auto=format&fit=crop"
+               alt="Shopping street" class="img-editorial"/>
+        </div>
+        <div class="feat-overlay absolute inset-0"></div>
+        <div class="absolute bottom-6 left-6 text-white">
+          <p class="type-micro mb-2 opacity-60">Errands + Shopping</p>
+          <h3 class="text-4xl type-display">Let's Go <span class="italic">Dilly Dally</span></h3>
+          <p class="type-micro mt-2 opacity-40">Episode 12 — The Saturday Haul</p>
+        </div>
+      </div>
+
+      <!-- DITL stack -->
+      <div class="col-span-12 md:col-span-4 flex flex-col gap-6">
+        <div class="article-card relative overflow-hidden border border-grid scroll-reveal" style="transition-delay:0.1s">
+          <div class="aspect-[4/3] overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=800&auto=format&fit=crop"
+                 alt="DITL fashion" class="img-editorial"/>
+          </div>
+          <div class="p-5">
+            <span class="cat-pill mb-2 inline-block">DITL</span>
+            <h3 class="text-xl type-display mt-2 hover-line">Day in the Life: ChE Plant Turnaround Week</h3>
+          </div>
+        </div>
+        <div class="article-card relative overflow-hidden border border-grid scroll-reveal" style="transition-delay:0.18s">
+          <div class="aspect-[4/3] overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?q=80&w=800&auto=format&fit=crop"
+                 alt="Outfit flatlay" class="img-editorial"/>
+          </div>
+          <div class="p-5">
+            <span class="cat-pill mb-2 inline-block">Style</span>
+            <h3 class="text-xl type-display mt-2 hover-line">Engineer to Influencer: One Bag, Two Looks</h3>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     NEWSLETTER / ABOUT RI
+══════════════════════════════════════ -->
+<section id="about" class="px-8 py-24 relative overflow-hidden" style="background:rgba(4,13,16,0.04)">
+  <div class="map-line w-px h-full left-1/2 top-0"></div>
+
+  <div class="max-w-7xl mx-auto">
+    <div class="grid grid-cols-12 gap-12 items-center">
+
+      <!-- Left: about -->
+      <div class="col-span-12 md:col-span-5 scroll-reveal">
+        <span class="type-micro block mb-4 opacity-50">About Ri</span>
+        <h2 class="text-5xl type-display mb-6">Black. Female.<br/><span class="italic">Chemical Engineer.</span><br/>Creator.</h2>
+        <p class="type-body mb-6 opacity-70">
+          I'm a licensed chemical engineer who creates content at the intersection of STEM, beauty, travel, and real life. The Ri Report is where my two worlds collide — where reaction kinetics meets curl science, and process engineering meets hotel reviews.
+        </p>
+        <div class="flex gap-6 flex-wrap">
+          <a href="#" class="type-micro border-b border-[var(--ink)] pb-0.5 hover-line">TikTok @TheRiReport</a>
+          <a href="#" class="type-micro border-b border-[var(--ink)] pb-0.5 hover-line">Instagram @TheRiReport</a>
+          <a href="#" class="type-micro border-b border-[var(--ink)] pb-0.5 hover-line">Work With Me →</a>
+        </div>
+      </div>
+
+      <!-- Divider -->
+      <div class="hidden md:block col-span-1">
+        <div class="w-px h-full mx-auto" style="background:rgba(4,13,16,0.12); min-height:280px"></div>
+      </div>
+
+      <!-- Right: newsletter -->
+      <div class="col-span-12 md:col-span-6 scroll-reveal" style="transition-delay:0.15s">
+        <span class="type-micro block mb-4 opacity-50">The Ri Report — Weekly Edition</span>
+        <h2 class="text-4xl type-display mb-3">Get the <span class="italic">Dispatch</span></h2>
+        <p class="type-body mb-8 opacity-65">Beauty findings, travel itineraries, and career advice — directly to your inbox, every Thursday morning.</p>
+        <div class="flex flex-col gap-5 max-w-md">
+          <input type="text" placeholder="Your first name" class="input-field"/>
+          <input type="email" placeholder="Your email address" class="input-field"/>
+          <button class="type-micro w-fit bg-[var(--ink)] text-[var(--bg)] px-10 py-4 hover:opacity-75 transition-opacity cursor-crosshair">
+            Subscribe to the Report
+          </button>
+          <p class="type-micro opacity-30" style="font-size:0.58rem;letter-spacing:0.15em">
+            No spam. Unsubscribe any time. Read by 8,000+ women in STEM + beauty.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     FOOTER
+══════════════════════════════════════ -->
+<footer class="w-full px-8 py-10 border-t border-grid flex flex-col md:flex-row justify-between items-start md:items-center gap-6" style="border-color:rgba(4,13,16,0.12)">
+  <div>
+    <div class="type-micro mb-1">The Ri Report</div>
+    <div class="type-micro opacity-30" style="font-size:0.58rem">© 2025 · Beauty · Hair · Travel · Career · Issue 07</div>
+  </div>
+  <div class="flex gap-8 flex-wrap">
+    <a href="#beauty"    class="type-micro hover:opacity-50 transition-opacity">Beauty</a>
+    <a href="#hair"      class="type-micro hover:opacity-50 transition-opacity">Hair</a>
+    <a href="#travel"    class="type-micro hover:opacity-50 transition-opacity">Travel</a>
+    <a href="#career"    class="type-micro hover:opacity-50 transition-opacity">Career</a>
+    <a href="#lifestyle" class="type-micro hover:opacity-50 transition-opacity">Lifestyle</a>
+    <a href="#about"     class="type-micro hover:opacity-50 transition-opacity">About Ri</a>
+    <a href="#"          class="type-micro hover:opacity-50 transition-opacity">Work With Me</a>
+  </div>
+  <div class="flex gap-6">
+    <a href="#" class="type-micro hover:opacity-50 transition-opacity">Instagram</a>
+    <a href="#" class="type-micro hover:opacity-50 transition-opacity">TikTok</a>
+    <a href="#" class="type-micro hover:opacity-50 transition-opacity">Back to top ↑</a>
+  </div>
+</footer>
+
+<script>
+  // ── Scroll reveal ──
+  const revealEls = document.querySelectorAll('.scroll-reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+  revealEls.forEach(el => observer.observe(el));
+
+  // ── Marquee duplicate ──
+  const track = document.querySelector('.marquee-track');
+  if (track) track.innerHTML += track.innerHTML;
+
+  // ── Mobile menu toggle ──
+  const mobToggle = document.getElementById('mobToggle');
+  const mobMenu   = document.getElementById('mobMenu');
+  if (mobToggle && mobMenu) {
+    mobToggle.addEventListener('click', () => {
+      const open = mobMenu.classList.toggle('open');
+      mobToggle.setAttribute('aria-expanded', open);
+    });
+    // Close mobile menu when a link is clicked
+    mobMenu.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => {
+        mobMenu.classList.remove('open');
+        mobToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+
+  // ── Keyboard nav for dropdown tabs ──
+  document.querySelectorAll('.nav-tab[role="button"]').forEach(tab => {
+    tab.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        const dd = tab.querySelector('.nav-dropdown');
+        if (dd) {
+          const isOpen = dd.style.opacity === '1';
+          dd.style.opacity = isOpen ? '0' : '1';
+          dd.style.pointerEvents = isOpen ? 'none' : 'all';
+          dd.style.transform = isOpen ? 'translateY(6px)' : 'translateY(0)';
+        }
+      }
+    });
+  });
+
+  // ── Active tab highlight on scroll ──
+  const sections = ['beauty','hair','travel','career','lifestyle','about'];
+  const navTabs  = document.querySelectorAll('.nav-tab');
+  const sectionMap = { beauty:'Beauty', hair:'Beauty', travel:'Travel', career:'Engineering', lifestyle:'Lifestyle', about:'About Ri' };
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(id => {
+      const el = document.getElementById(id);
+      if (el && window.scrollY >= el.offsetTop - 120) current = id;
+    });
+    if (current) {
+      const label = sectionMap[current];
+      navTabs.forEach(t => {
+        t.classList.toggle('active', t.textContent.trim().startsWith(label));
+      });
+    }
+  }, { passive: true });
+</script>
+</body>
+</html>
